@@ -293,7 +293,7 @@ install_exit() {
 	green "Exit server is ready."
 	cloud_firewall_note "$PORT"
 	echo
-	bold "Now run this script on the ENTRY server, choose option 3 (Double VPN, entry) and paste this key:"
+	bold "Now run this script on the ENTRY server, choose 2 (Double VPN), then 2 (ENTRY server), and paste this key:"
 	echo
 	echo "$token"
 	echo
@@ -494,14 +494,22 @@ menu_new() {
 	bold "coolervpn: your own WireGuard VPN"
 	echo
 	echo "  1) Single VPN    one server"
-	echo "  2) Double VPN    two servers in two countries. Run this on the EXIT server first"
-	echo "  3) Double VPN    entry server (needs the key from the exit server)"
+	echo "  2) Double VPN    two servers in two countries"
 	echo
 	case $(ask "Choose" "1") in
 		1) MODE=single; install_client_server; green "VPN server is ready."; cloud_firewall_note "$PORT"; add_client ;;
-		2) install_exit ;;
-		3) install_entry; green "Entry server is ready."; cloud_firewall_note "$PORT"; add_client ;;
-		*) die "choose 1, 2 or 3" ;;
+		2)
+			echo
+			echo "Double VPN uses two servers. Set up the EXIT server first."
+			echo "  1) This is the EXIT server   (the second one, traffic leaves the internet here)"
+			echo "  2) This is the ENTRY server  (your phone connects here, needs the key from the exit server)"
+			echo
+			case $(ask "Choose" "1") in
+				1) install_exit ;;
+				2) install_entry; green "Entry server is ready."; cloud_firewall_note "$PORT"; add_client ;;
+				*) die "choose 1 or 2" ;;
+			esac ;;
+		*) die "choose 1 or 2" ;;
 	esac
 }
 
