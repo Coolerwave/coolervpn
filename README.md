@@ -2,6 +2,10 @@
 
 Your own WireGuard VPN on an Ubuntu server, in one command. Free and open source.
 
+![Built with Grok](https://img.shields.io/badge/built%20with-Grok-black)
+
+Built with Grok.
+
 Without a VPN your internet provider sees the name of every site you open. With coolervpn it sees one encrypted connection to your server and nothing else.
 
 ```
@@ -64,6 +68,6 @@ Your provider stops seeing which sites you open. Your hosting company can see tr
 
 ## Credits
 
-Built with Claude Code. Inspired by [Nyr/wireguard-install](https://github.com/Nyr/wireguard-install), written from scratch.
+Inspired by [Nyr/wireguard-install](https://github.com/Nyr/wireguard-install), written from scratch.
 
 MIT License.
